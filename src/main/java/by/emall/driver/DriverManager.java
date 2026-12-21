@@ -6,7 +6,7 @@ import java.time.Duration;
 
 public class DriverManager {
 
-    private static WebDriver driver = null;
+    public static WebDriver driver = null;
 
     public static WebDriver getDriver() {
         if (driver == null) {
@@ -14,7 +14,7 @@ public class DriverManager {
             driver = new ChromeDriver();
             driver.manage().window().maximize();
             driver.manage().deleteAllCookies();
-            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+            driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         }
         return driver;
     }

@@ -3,92 +3,104 @@ package by.emall.steps;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 import by.emall.pages.RegFormPage;
-import by.emall.utils.Waiters;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
 
 @Log4j2
-public class RegFormSteps {
+public class RegFormSteps extends BaseSteps{
 
     private RegFormPage regFormPage;
 
     public RegFormSteps(WebDriver driver) {
+        super(driver);
         regFormPage = new RegFormPage(driver);
     }
 
-    @Step("Click Registration button")
-    public void clickRegistrationButton() {
-        log.info("Click Registration button");
-        regFormPage.getRegistrationButton().click();
-    }
-    @Step("Enter First name")
+    @Step("Enter first name.")
     public void setFirstName(String firstName) {
-        log.info("Enter First name");
+        log.info("Enter first name.");
+        waitForVisibility(regFormPage.getFirstNameField());
         regFormPage.getFirstNameField().sendKeys(firstName);
     }
-    @Step("Enter Last name")
+
+    @Step("Enter last name.")
     public void setLastName(String lastName) {
-        log.info("Enter Last name");
+        log.info("Enter last name.");
         regFormPage.getLastNameField().sendKeys(lastName);
     }
-    @Step("Enter Patronymic name")
+
+    @Step("Enter patronymic name.")
     public void setPatronymicName(String patronymicName) {
-        log.info("Enter Patronymic name");
+        log.info("Enter patronymic name.");
         regFormPage.getPatronymicNameField().sendKeys(patronymicName);
     }
-    @Step("Enter Phone number")
+
+    @Step("Enter phone number.")
     public void setPhoneNumber(String phoneNumber) {
-        log.info("Enter Phone number");
+        log.info("Enter phone number.");
         regFormPage.getPhoneNumberField().sendKeys(phoneNumber);
     }
-    @Step("Enter eMail")
+
+    @Step("Enter e-mail.")
     public void setMail(String mail) {
-        log.info("Enter eMail");
+        log.info("Enter e-mail.");
         regFormPage.getMailField().sendKeys(mail);
     }
-    @Step("Enter Password")
+
+    @Step("Enter password.")
     public void setPassword(String password) {
-        log.info("Enter Password");
+        log.info("Enter password.");
         regFormPage.getPasswordField().sendKeys(password);
     }
-    @Step("Enter RePassword")
+
+    @Step("Enter repassword.")
     public void setRePassword(String rePassword) {
-        log.info("Enter RePassword");
+        log.info("Enter repassword.");
         regFormPage.getRePasswordField().sendKeys(rePassword);
     }
-    @Step("Enter first name")
+
+    @Step("Click user agreement check-box.")
     public void clickUserAgreementCheckBox() {
-        log.info("Click User agreement check-box");
+        log.info("Click user agreement check-box.");
         regFormPage.getUserAgreementCheckBox().click();
     }
-    @Step("Click User agreement check-box")
+
+    @Step("Click user data check-box.")
     public void clickUserDataCheckBox() {
-        log.info("Click User data check-box");
+        log.info("Click user data check-box.");
         regFormPage.getUserDataCheckBox().click();
     }
-    @Step("Click Follow-down button")
+
+    @Step("Click follow-down button.")
     public void clickFollowDownButton() {
-        log.info("Click Follow-down button");
+        log.info("Click follow-down button.");
         regFormPage.getFollowDownButton().click();
     }
-    @Step("Click Check-All check-box")
+
+    @Step("Click check-all check-box in consent modal.")
     public void clickCheckAllCheckBox() {
-        log.info("Click Check-All check-box");
-        Waiters.waitForVisibility(regFormPage.getCheckAllCheckBox());
-        regFormPage.getCheckAllCheckBox().click();
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", regFormPage.getCheckAllInModal());
+        waitForClickable(regFormPage.getCheckAllInModal());
+        regFormPage.getCheckAllInModal().click();
+        log.info("Click check-all check-box.");
     }
-    @Step("Click Agree button")
+
+    @Step("Click agree button.")
     public void clickAgreeButton() {
-        log.info("Click Agree button");
+        log.info("Click agree button.");
         regFormPage.getAgreeButton().click();
     }
-    @Step("Click Next button")
+
+    @Step("Click next button.")
     public void clickNextButton() {
-        log.info("Click Next button");
+        log.info("Click next button.");
         regFormPage.getNextButton().click();
     }
-    @Step("Get Await code title")
+
+    @Step("Get await code title.")
     public String getAwaitCodeTitle() {
-        log.info("Get Await code title");
+        log.info("Get await code title.");
+        waitForVisibility(regFormPage.getAwaitCodeTitle());
         return regFormPage.getAwaitCodeTitle().getText();
     }
 }

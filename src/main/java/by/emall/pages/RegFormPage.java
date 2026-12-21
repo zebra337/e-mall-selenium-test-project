@@ -12,8 +12,6 @@ public class RegFormPage extends BasePage {
         super(driver);
     }
 
-    @FindBy(xpath = "//button[contains(@class, 'btn_btn_colour_white')]")
-    private WebElement registrationButton;
     @FindBy(xpath = "//input[@autocomplete='given-name']")
     private WebElement firstNameField;
     @FindBy(xpath = "//input[@autocomplete='family-name']")
@@ -34,18 +32,15 @@ public class RegFormPage extends BasePage {
     private WebElement userDataCheckBox;
     @FindBy(xpath = "//button[contains(@class, 'scroll_to_bottom')]")
     private WebElement followDownButton;
-    @FindBy(xpath = "//label[contains(@class, 'checkbox__PbQ_G')]//i")
-    private WebElement checkAllCheckBox;
-    @FindBy(xpath = "//div[@class='policy-consent_actions___YqG_']/button[2]")
+    @FindBy(xpath = "//div[@id='policy-consent-modal']//label[contains(@class,'policy-consent_checkbox')]")
+    private WebElement checkAllInModal;
+    @FindBy(xpath = "//div[contains(@class, 'YqG')]/button[2]")
     private WebElement agreeButton;
-    @FindBy(xpath = "//button[contains(@class, 'btn_btn__jx6SQ')]")
+    @FindBy(xpath = "//button[contains(@class, 'jx6SQ')]")
     private WebElement nextButton;
     @FindBy(xpath = "//h1[@class='wrapper_title__hxKZS']")
     private WebElement awaitCodeTitle;
 
-    public WebElement getRegistrationButton() {
-        return registrationButton;
-    }
     public WebElement getFirstNameField() {
         return firstNameField;
     }
@@ -76,8 +71,8 @@ public class RegFormPage extends BasePage {
     public WebElement getFollowDownButton() {
         return followDownButton;
     }
-    public WebElement getCheckAllCheckBox() {
-        return checkAllCheckBox;
+    public WebElement getCheckAllInModal() {
+        return checkAllInModal;
     }
     public WebElement getAgreeButton() {
         return agreeButton;

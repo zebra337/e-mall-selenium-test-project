@@ -1,31 +1,23 @@
-import by.emall.driver.DriverManager;
 import by.emall.models.UserData;
-import by.emall.steps.MainPageSteps;
-import by.emall.steps.RegFormSteps;
+import by.emall.utils.AllureListener;
 import by.emall.utils.JsonReader;
-import org.openqa.selenium.WebDriver;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import org.testng.Assert;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
+@Listeners({AllureListener.class})
+@Feature(value = "Registration form")
 public class RegFormTest extends BaseTest {
 
-    protected WebDriver driver;
-    private MainPageSteps mainPageSteps;
-    private RegFormSteps regFormSteps;
-
-    @BeforeClass
-    public void preparationForTest() {
-        driver = DriverManager.getDriver();
-        mainPageSteps = new MainPageSteps(driver);
-        regFormSteps = new RegFormSteps(driver);
-    }
-
     @Test(description = "Check registration form data.", dataProvider = "userData", dataProviderClass = JsonReader.class)
-    public void checkRegFormData(UserData userData) throws InterruptedException {
-        mainPageSteps.closeAllTechMessages();
+    @Story(value = "Filling of the registration form")
+    public void checkRegFormData(UserData userData) {
+        mainPageSteps.closeExcessPopups();
+        mainPageSteps.closeAdvInfoPopup();
         mainPageSteps.clickLogInPic();
-        regFormSteps.clickRegistrationButton();
+        mainPageSteps.clickRegistrationButton();
         regFormSteps.setFirstName(userData.getFirstName());
         regFormSteps.setLastName(userData.getLastName());
         regFormSteps.setPatronymicName(userData.getPatronymicName());
@@ -36,7 +28,6 @@ public class RegFormTest extends BaseTest {
         regFormSteps.clickUserAgreementCheckBox();
         regFormSteps.clickUserDataCheckBox();
         regFormSteps.clickFollowDownButton();
-        Thread.sleep(1000);
         regFormSteps.clickCheckAllCheckBox();
         regFormSteps.clickAgreeButton();
         regFormSteps.clickNextButton();

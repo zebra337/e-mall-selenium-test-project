@@ -6,11 +6,17 @@
         <listener class-name="by.emall.utils.AllureListener"></listener>
     </listeners>
 
-    <test name="RegFormTest" parallel="false">
+    <test name="RegFormTest">
         <classes>
             <class name="RegFormTest">
                 <methods>
                     <include name="checkRegFormData"/>
+                </methods>
+            </class>
+            <class name="ProductSortTest">
+                <methods>
+                    <include name="sortByPriceAsc"/>
+                    <include name="sortByPriceDesc"/>
                 </methods>
             </class>
         </classes>
