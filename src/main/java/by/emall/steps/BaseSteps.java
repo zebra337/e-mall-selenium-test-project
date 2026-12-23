@@ -23,6 +23,14 @@ public abstract class BaseSteps{
                 element);
     }
 
+    public Double parsePrice(String priceText) {
+        return Double.parseDouble(
+                priceText.replaceAll("[\\s\\p{Z}]+", "")
+                        .replace(',', '.')
+                        .replaceAll("[^0-9.]", "")
+        );
+    }
+
     protected WebDriverWait waiter(Duration timeout) {
         return new WebDriverWait(driver, timeout);
     }

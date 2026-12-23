@@ -18,11 +18,6 @@ public class AllureListener implements ITestListener {
         return ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.BYTES);
     }
     @Override
-    public void onTestFailure(ITestResult Result) {
-        saveScreenshotPNG();
-        saveTextLog(Result.getMethod().getConstructorOrMethod().getName() + "Screenshot Saved.");
-    }
-    @Override
     public void onStart(ITestContext iTestContext) {
     }
     @Override

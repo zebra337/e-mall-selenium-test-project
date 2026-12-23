@@ -1,7 +1,6 @@
 package by.emall.steps;
 
 import by.emall.pages.ProductsPage;
-import by.emall.utils.NormalizePrice;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.NoSuchElementException;
@@ -17,12 +16,10 @@ import java.util.List;
 public class ProductsSteps extends BaseSteps{
 
     private final ProductsPage productsPage;
-    protected NormalizePrice normalizePrice;
 
     public ProductsSteps(WebDriver driver) {
         super(driver);
         productsPage = new ProductsPage(driver);
-        normalizePrice = new NormalizePrice();
     }
 
     public void goToNextPage() {
@@ -83,11 +80,13 @@ public class ProductsSteps extends BaseSteps{
     @Step("Collect all prices (from all pages).")
     private List<Double> collectAllPrices() {
         List<Double> prices = new ArrayList<>();
+        int a = 0;
         while (true) {
             int startSize = prices.size();
             try {
                 for (WebElement productPrice : productsPage.getProductPrices()) {
-                    prices.add(normalizePrice.parsePrice(getOwnText(productPrice)));
+                    prices.add(parsePrice(getOwnText(productPrice)));
+                    a++;
                 }
             } catch (StaleElementReferenceException e) {
                 prices.subList(startSize, prices.size()).clear();
@@ -100,6 +99,7 @@ public class ProductsSteps extends BaseSteps{
             goToNextPage();
             waitForListChange(productsPage.getProductNames(), firstNameBefore);
         }
+        Assert.assertEquals(a, Integer.parseInt(productsPage.getCountOfProducts().getText().split(" ")[0]));
         return prices;
     }
 

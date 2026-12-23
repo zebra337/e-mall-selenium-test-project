@@ -2,11 +2,12 @@ import by.emall.driver.DriverManager;
 import by.emall.steps.MainPageSteps;
 import by.emall.steps.ProductsSteps;
 import by.emall.steps.RegFormSteps;
+import io.qameta.allure.Allure;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.BeforeTest;
+import org.testng.ITestResult;
+import org.testng.annotations.*;
 
 import java.util.ResourceBundle;
 
@@ -36,6 +37,15 @@ public class BaseTest {
     public void preparation() {
         driver = DriverManager.getDriver();
         driver.get(URL);
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void takeScreenshotOnFailure(ITestResult result) {
+        if (!result.isSuccess()) {
+            Allure.getLifecycle().addAttachment(
+                    "Page screenshot", "image/png", ".png",
+                    ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+        }
     }
 
     @AfterTest
