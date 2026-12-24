@@ -6,7 +6,8 @@
         <listener class-name="by.emall.utils.AllureListener"></listener>
     </listeners>
 
-    <test name="RegFormTest">
+    <test name="MainTest">
+        <parameter name="productCount" value="2"/>
         <classes>
             <class name="RegFormTest">
                 <methods>
@@ -17,6 +18,12 @@
                 <methods>
                     <include name="sortByPriceAsc"/>
                     <include name="sortByPriceDesc"/>
+                </methods>
+            </class>
+            <class name="CartTest">
+                <methods>
+                    <include name="addProductsToCartTest"/>
+                    <include name="totalSumInCartTest"/>
                 </methods>
             </class>
         </classes>

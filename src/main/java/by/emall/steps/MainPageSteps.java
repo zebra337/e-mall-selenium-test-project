@@ -1,5 +1,6 @@
 package by.emall.steps;
 
+import by.emall.pages.CartPage;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 import by.emall.pages.MainPage;
@@ -9,10 +10,14 @@ import org.openqa.selenium.WebDriver;
 public class MainPageSteps extends BaseSteps{
 
     final MainPage mainPage;
+    final CartPage cartPage;
+    final CartSteps cartSteps;
 
     public MainPageSteps(WebDriver driver) {
         super(driver);
         mainPage = new MainPage(driver);
+        cartPage = new CartPage(driver);
+        cartSteps = new CartSteps(driver);
     }
 
     @Step("Close all tech messages.")
@@ -48,6 +53,7 @@ public class MainPageSteps extends BaseSteps{
     public void goToCartPage() {
         log.info("Go to cart.");
         mainPage.getCartPic().click();
+        waitForListChange(cartPage.getProductNames(), cartSteps.firstProductName());
     }
 
     @Step("Open catalog.")

@@ -8,9 +8,12 @@ import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.*;
 import org.testng.Assert;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Log4j2
 public class ProductsSteps extends BaseSteps{
@@ -128,5 +131,23 @@ public class ProductsSteps extends BaseSteps{
                 Assert.assertTrue(prev >= curr);
             }
         }
+    }
+
+    @Step("Add products to cart (and collect to Map<String name, String price> addedProducts from products page).")
+    public void addProductsToCart(int productsQuantity) {
+        log.info("Add products to cart.");
+        addedProducts.clear();
+        for (int i = 0; i < productsQuantity; i++) {
+            String name = productsPage.getProductNames().get(i).getText();
+            String price = productsPage.getProductPrices().get(i).getText();
+            productsPage.getAddToCartButton().get(i).click();
+            addedProducts.put(name, price);
+        }
+    }
+
+    private final Map<String, String> addedProducts = new LinkedHashMap<>();
+
+    public Map<String, String> getAddedProducts() {
+        return addedProducts;
     }
 }

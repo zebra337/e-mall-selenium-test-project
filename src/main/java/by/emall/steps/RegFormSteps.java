@@ -8,7 +8,7 @@ import org.openqa.selenium.*;
 @Log4j2
 public class RegFormSteps extends BaseSteps{
 
-    private RegFormPage regFormPage;
+    private final RegFormPage regFormPage;
 
     public RegFormSteps(WebDriver driver) {
         super(driver);

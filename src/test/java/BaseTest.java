@@ -1,4 +1,5 @@
 import by.emall.driver.DriverManager;
+import by.emall.steps.CartSteps;
 import by.emall.steps.MainPageSteps;
 import by.emall.steps.ProductsSteps;
 import by.emall.steps.RegFormSteps;
@@ -19,6 +20,7 @@ public class BaseTest {
     protected MainPageSteps mainPageSteps;
     protected RegFormSteps regFormSteps;
     protected ProductsSteps productsSteps;
+    protected CartSteps cartSteps;
 
     @BeforeTest
     public void setUp() {
@@ -31,6 +33,7 @@ public class BaseTest {
         mainPageSteps = new MainPageSteps(driver);
         regFormSteps = new RegFormSteps(driver);
         productsSteps = new ProductsSteps(driver);
+        cartSteps = new CartSteps(driver);
     }
 
     @BeforeMethod
