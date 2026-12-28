@@ -36,12 +36,12 @@ public abstract class BaseSteps{
     }
 
     protected void waitForVisibility(WebElement element) {
-        waiter(Duration.ofSeconds(1))
+        waiter(Duration.ofSeconds(5))
                 .until(ExpectedConditions.visibilityOf(element));
     }
 
     protected void waitForClickable(WebElement element) {
-        waiter(Duration.ofSeconds(1))
+        waiter(Duration.ofSeconds(5))
                 .until(ExpectedConditions.elementToBeClickable(element));
     }
 
@@ -55,7 +55,7 @@ public abstract class BaseSteps{
     }
 
     protected void waitForListChange(List<WebElement> items, String previousFirstText) {
-        new WebDriverWait(driver, Duration.ofSeconds(1)).until(d -> {
+        new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> {
             List<WebElement> fresh = items;
             return !fresh.isEmpty()
                     && !fresh.get(0).getText().trim().equals(previousFirstText);

@@ -18,6 +18,8 @@
                 <methods>
                     <include name="sortByPriceAsc"/>
                     <include name="sortByPriceDesc"/>
+                    <include name="sortBySizeOfTiresUsingName"/>
+                    <include name="sortBySizeOfTiresUsingProdCard"/>
                 </methods>
             </class>
             <class name="CartTest">

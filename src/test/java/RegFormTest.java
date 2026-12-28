@@ -1,4 +1,4 @@
-import by.emall.models.UserData;
+import by.emall.models.TestData;
 import by.emall.utils.AllureListener;
 import by.emall.utils.JsonReader;
 import io.qameta.allure.Feature;
@@ -11,26 +11,26 @@ import org.testng.annotations.Test;
 @Feature(value = "Registration form")
 public class RegFormTest extends BaseTest {
 
-    @Test(description = "Check registration form data.", dataProvider = "userData", dataProviderClass = JsonReader.class)
     @Story(value = "Filling of the registration form")
-    public void checkRegFormData(UserData userData) {
+    @Test(description = "Positive filling of registration form", dataProvider = "regData", dataProviderClass = JsonReader.class)
+    public void checkRegFormData(TestData testData) {
         mainPageSteps.closeExcessPopups();
         mainPageSteps.closeAdvInfoPopup();
         mainPageSteps.clickLogInPic();
         mainPageSteps.clickRegistrationButton();
-        regFormSteps.setFirstName(userData.getFirstName());
-        regFormSteps.setLastName(userData.getLastName());
-        regFormSteps.setPatronymicName(userData.getPatronymicName());
-        regFormSteps.setPhoneNumber(userData.getPhoneNumber());
-        regFormSteps.setMail(userData.getMail());
-        regFormSteps.setPassword(userData.getPassword());
-        regFormSteps.setRePassword(userData.getRePassword());
+        regFormSteps.setFirstName(testData.getRegData().getFirstName());
+        regFormSteps.setLastName(testData.getRegData().getLastName());
+        regFormSteps.setPatronymicName(testData.getRegData().getPatronymicName());
+        regFormSteps.setPhoneNumber(testData.getRegData().getPhoneNumber());
+        regFormSteps.setMail(testData.getRegData().getMail());
+        regFormSteps.setPassword(testData.getRegData().getPassword());
+        regFormSteps.setRePassword(testData.getRegData().getRePassword());
         regFormSteps.clickUserAgreementCheckBox();
         regFormSteps.clickUserDataCheckBox();
         regFormSteps.clickFollowDownButton();
         regFormSteps.clickCheckAllCheckBox();
         regFormSteps.clickAgreeButton();
         regFormSteps.clickNextButton();
-        Assert.assertTrue(regFormSteps.getAwaitCodeTitle().contains(userData.getAwaitCodeTitle()));
+        Assert.assertTrue(regFormSteps.getAwaitCodeTitle().contains(testData.getRegData().getWrapperTitle()));
     }
 }

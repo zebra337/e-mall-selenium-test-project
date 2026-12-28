@@ -1,8 +1,8 @@
 package by.emall.utils;
 
+import by.emall.models.TestData;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import by.emall.models.UserData;
 import org.testng.annotations.DataProvider;
 import java.io.File;
 import java.io.FileInputStream;
@@ -11,23 +11,34 @@ import java.util.List;
 
 public class JsonReader {
 
-    @DataProvider(name = "userData")
-    public Object[][] getUserData() throws IOException {
-        String filePath = "src/test/resources/test-data/userData.json";
-        List<UserData> userDataList = readTestDataFromJson(filePath);
-        Object[][] data = new Object[userDataList.size()][1];
-        for (int i = 0; i < userDataList.size(); i++) {
-            data[i][0] = userDataList.get(i);
-        }
-        return data;
+    private static final String FILE_PATH = "src/test/resources/test-data/testData.json";
+
+    @DataProvider(name = "regData")
+    public Object[][] getRegData() throws IOException {
+        List<TestData> testDataList = readTestDataFromJson(FILE_PATH);
+        return testDataList.stream()
+                .filter(data -> data.getRegData() != null)
+                .map(data -> new Object[]{data})
+                .toArray(Object[][]::new);
     }
 
-    private List<UserData> readTestDataFromJson(String filePath) throws IOException {
+    @DataProvider(name = "sizeOfTireData")
+    public Object[][] getSizeOfTireData() throws IOException {
+        List<TestData> testDataList = readTestDataFromJson(FILE_PATH);
+        return testDataList.stream()
+                .filter(data -> data.getSizeOfTireData() != null)
+                .map(data -> new Object[]{data})
+                .toArray(Object[][]::new);
+    }
+
+    private List<TestData> readTestDataFromJson(String filePath) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         File file = new File(filePath);
         try (FileInputStream fis = new FileInputStream(file)) {
-            return objectMapper.readValue(fis, new TypeReference<List<UserData>>() {
-            });
+            return objectMapper.readValue(
+                    fis,
+                    new TypeReference<List<TestData>>() {}
+            );
         }
     }
 }

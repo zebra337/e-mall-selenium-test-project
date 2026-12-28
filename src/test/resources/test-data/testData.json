@@ -1,0 +1,35 @@
+[
+  {
+    "regData": {
+      "firstName": "Sasha",
+      "lastName": "Sashin",
+      "patronymicName": "Sashevich",
+      "phoneNumber": "259999999",
+      "mail": "aa@aa.aa",
+      "password": "As000000",
+      "rePassword": "As000000",
+      "wrapperTitle": "Введите код"
+    }
+  },
+  {
+    "sizeOfTireData": {
+      "sizeInProdCart": "18",
+      "sizeInName": "\\d{3}\\s*/\\s*\\d{2}\\s*R18",
+      "sizeXPath": "//a[text()='Летние R18']"
+    }
+  },
+  {
+    "sizeOfTireData": {
+      "sizeInProdCart": "20",
+      "sizeInName": "\\d{3}\\s*/\\s*\\d{2}\\s*R20",
+      "sizeXPath": "//a[text()='Летние R20']"
+    }
+  },
+  {
+    "sizeOfTireData": {
+      "sizeInProdCart": "22",
+      "sizeInName": "\\d{3}\\s*/\\s*\\d{2}\\s*R22",
+      "sizeXPath": "//a[text()='Летние R22']"
+    }
+  }
+]
